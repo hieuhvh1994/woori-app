@@ -479,6 +479,16 @@ export class MockDataService {
       receiverName: 'DAO DUY HIEU', receiverAccount: '100150765538', receiverBank: 'WOORI BANK',
       showSender: false, showReceiver: true
     },
+    {
+      id: 't43',
+      accountId: '100150765538',
+      dateISO: '2026-11-25', timeStr: '23:19:32',
+      title: 'DAO DUY HIEU', amount: -42000000,
+      refNo: '20261125000039', channel: 'Auto Transfer', transferNote: 'DAO DUY HIEU chuyen tien',
+      senderName: 'DAO DUY HIEU', senderAccount: '100150765538', senderBank: 'WOORI BANK',
+      receiverName: 'DAO DUY HIEU', receiverAccount: '0181003556697', receiverBank: 'Vietcombank (VCB)',
+      showSender: true, showReceiver: true
+    },
   ];
   private computedBalance(accountId: string): number {
     const acc = this.accounts.find(a => a.id === accountId);
