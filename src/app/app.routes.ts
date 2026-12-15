@@ -5,8 +5,20 @@ import { HomeComponent } from './pages/home/home';
 import { TransactionsComponent } from './pages/transactions/transactions';
 import { ProfileComponent } from './pages/profile/profile';
 import { authGuard } from './core/auth-guard';
+import { newUiOnly } from './core/ui-mode';
+import { SplashNewComponent } from './pages-new/splash/splash';
 
+/*
+ * GIAO DIỆN MỚI / CŨ
+ * Màn hình mới nằm trong pages-new/, route có canMatch: [newUiOnly] và đặt NGAY TRƯỚC route cũ cùng path.
+ * Khi bật UI mới mà màn nào chưa có bản mới -> không có route newUiOnly -> router tự dùng màn cũ.
+ */
 export const routes: Routes = [
+  // ---- Giao diện mới (chỉ khớp khi bật UI mới) ----
+  { path: '', pathMatch: 'full', canMatch: [newUiOnly], component: SplashNewComponent },
+  { path: 'login', canMatch: [newUiOnly], loadComponent: () => import('./pages-new/login/login').then(m => m.LoginNewComponent) },
+
+  // ---- Giao diện cũ (mặc định / dự phòng) ----
   { path: '', component: SplashComponent },
   { path: 'login', component: LoginComponent },
   { path: 'find-id', loadComponent: () => import('./pages/find-id/find-id').then(m => m.FindIdComponent) },

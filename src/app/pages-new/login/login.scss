@@ -1,0 +1,375 @@
+/* ================= Đăng nhập — giao diện MỚI ================= */
+:host{
+  --navy: #0a2899;
+  --blue: #2f6ff0;
+  --text: #1f2633;
+  --muted: #6b7486;
+  --pad: 20px;
+  display: block;
+}
+
+.login-new{
+  position: relative;
+  /* body đang overflow:hidden -> trang tự làm vùng cuộn.
+     Dùng max(100vh,100dvh) để PWA iOS không hở khe trắng ở home indicator */
+  height: 100vh;
+  height: max(100vh, 100dvh);
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  box-sizing: border-box;
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 24px);
+  background: linear-gradient(180deg, #e8f2fe 0%, #f1f7ff 45%, #f6f9ff 100%);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* ---------- Ảnh tòa tháp ---------- */
+.tower{
+  position: absolute;
+  z-index: 0;
+  top: calc(env(safe-area-inset-top, 0px) + 40px);
+  right: 0;
+  width: 60%;
+  height: 330px;
+  pointer-events: none;
+  /* mờ dần sang TRÁI để hoà vào nền */
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 38%);
+          mask-image: linear-gradient(to right, transparent 0%, #000 38%);
+
+  img{
+    display: block;
+    width: 100%;
+    height: 100%;
+    /* Cắt ảnh: chỉ lấy phần tòa tháp + biển hiệu, bỏ bớt trời bên trái */
+    object-fit: cover;
+    object-position: 62% 30%;
+    /* mờ nhẹ ở mép TRÊN, mờ dần xuống DƯỚI để chữ "Dịch vụ ưa thích" nằm trên nền sáng */
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 58%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 58%, transparent 100%);
+  }
+}
+
+/* ---------- Thanh trên ---------- */
+.topbar{
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* iOS 26+/27 làm mờ dải dưới status bar -> đẩy nội dung xuống thêm (xem home.scss) */
+  padding: calc(env(safe-area-inset-top, 0px) + 20px) var(--pad) 0;
+
+  /* won-icon.png có nhiều khoảng trống quanh chữ -> phóng to và kéo lề trái về */
+  .brand{ width: 112px; height: auto; display: block; margin: -22px 0 -22px -20px; }
+
+  .actions{ display: flex; align-items: center; gap: 8px; }
+}
+
+.uiToggle{
+  appearance: none;
+  border: 1px solid #c9d8f3;
+  background: #fff;
+  color: var(--blue);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.iconBtn{
+  appearance: none;
+  border: 0;
+  background: transparent;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  cursor: pointer;
+  mat-icon{ font-size: 24px; width: 24px; height: 24px; }
+}
+
+.lang{
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px 0 6px;
+  border-radius: 999px;
+  border: 1px solid #e3e8f2;
+  background: rgba(255,255,255,.85);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+
+  /* Cờ Việt Nam vẽ bằng CSS (nền đỏ, sao vàng) */
+  .flag{
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #da251d;
+    color: #ffde00;
+    font-size: 12px;
+    line-height: 20px;
+    text-align: center;
+  }
+}
+
+/* ---------- Chào mừng ---------- */
+.hero{
+  position: relative;
+  z-index: 1;
+  padding: 68px var(--pad) 0;
+  min-height: 190px;
+
+  .hello{ margin: 0 0 12px; font-size: 15px; color: #4a5263; }
+  .name{ margin: 0 0 16px; font-size: 15px; font-weight: 700; letter-spacing: .2px; }
+  .ctas{ display: flex; gap: 6px; }
+}
+
+.btn{
+  appearance: none;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  cursor: pointer;
+
+  &.primary{ background: var(--blue); color: #fff; border: 1px solid var(--blue); }
+  &.outline{ background: rgba(255,255,255,.7); color: var(--blue); border: 1px solid var(--blue); }
+  &.block{ width: 100%; height: 48px; font-size: 16px; }
+  &:disabled{ opacity: .6; }
+}
+
+/* ---------- Dịch vụ ưa thích ---------- */
+.fav{
+  position: relative;
+  z-index: 1;
+  margin-top: 36px;
+
+  .fav-head{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--pad);
+
+    h2{ margin: 0; font-size: 17px; font-weight: 600; }
+  }
+
+  .customize{
+    appearance: none;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--blue);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    mat-icon{ font-size: 18px; width: 18px; height: 18px; }
+  }
+}
+
+.svc-scroll{
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 14px 12px 6px;
+  &::-webkit-scrollbar{ display: none; }
+}
+
+.svc{
+  flex: 0 0 76px;
+  scroll-snap-align: start;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+
+  .tile{
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(30, 60, 120, .08);
+    display: grid;
+    place-items: center;
+    img{ width: 46px; height: 46px; object-fit: contain; }
+    mat-icon{ font-size: 32px; width: 32px; height: 32px; }
+  }
+
+  .lbl{
+    font-size: 12.5px;
+    line-height: 1.25;
+    color: #2b3240;
+    text-align: center;
+    max-width: 76px;
+  }
+}
+
+.dots{
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 8px;
+
+  .dot{
+    width: 10px;
+    height: 5px;
+    border-radius: 3px;
+    background: #cfd8e6;
+    transition: width .2s, background .2s;
+    &.on{ width: 12px; background: var(--blue); }
+  }
+}
+
+/* ---------- Thẻ thông tin ---------- */
+.cards{
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px var(--pad) 0;
+}
+
+.card{
+  appearance: none;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 104px;
+  padding: 18px 20px;
+  border-radius: 20px;
+  box-sizing: border-box;
+  width: 100%;
+
+  &.blue{ background: #d7ecf8; cursor: pointer; }
+  &.peach{ background: #fde6cf; min-height: 124px; }
+
+  .txt{ display: flex; flex-direction: column; gap: 6px; }
+  .title{ font-size: 16px; font-weight: 600; line-height: 1.3; }
+  .desc{ font-size: 12.5px; color: var(--muted); }
+
+  .art{
+    flex: 0 0 auto;
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    mat-icon{ font-size: 40px; width: 40px; height: 40px; }
+  }
+  .lock{ background: linear-gradient(145deg, #4c8dff, #1f5fe0); color: #fff; box-shadow: 0 6px 14px rgba(31,95,224,.3); }
+  .shield{ background: #fff; color: #1d4fb8; }
+}
+
+/* ---------- Bottom sheet đăng nhập ---------- */
+.sheet-backdrop{
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(15, 23, 42, .4);
+  animation: fadeIn .2s ease-out;
+}
+
+.sheet{
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1001;
+  background: #fff;
+  border-radius: 24px 24px 0 0;
+  padding: 8px var(--pad) calc(env(safe-area-inset-bottom, 0px) + 20px);
+  box-shadow: 0 -8px 24px rgba(0,0,0,.12);
+  animation: slideUp .28s cubic-bezier(.22, 1, .36, 1);
+
+  .grabber{ width: 40px; height: 5px; border-radius: 3px; background: #d9dee8; margin: 0 auto 10px; }
+
+  .sheet-head{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    .sheet-title{ font-size: 18px; font-weight: 700; }
+    .close{ appearance: none; border: 0; background: transparent; padding: 4px; cursor: pointer; color: var(--muted); }
+  }
+
+  .sheet-name{ margin: 6px 0 16px; color: var(--muted); font-size: 14px; }
+
+  .pw-row{ display: flex; gap: 10px; margin-bottom: 12px; }
+
+  .pw{
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: 1px solid #d6deeb;
+    background: #f7f9fc;
+    font: inherit;
+    font-size: 16px; /* >=16px để iOS không tự zoom khi focus */
+    outline: none;
+    &:focus{ border-color: var(--blue); background: #fff; }
+  }
+
+  .faceid{
+    appearance: none;
+    flex: 0 0 72px;
+    height: 48px;
+    border-radius: 12px;
+    border: 1px solid #d6deeb;
+    background: #fff;
+    color: var(--blue);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    mat-icon{ font-size: 22px; width: 22px; height: 22px; }
+    &:disabled{ color: #a3adbf; }
+  }
+
+  .err{ color: #d93025; font-size: 13px; margin: -4px 0 10px; }
+
+  .links{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+    color: #c0c7d4;
+    button{ appearance: none; border: 0; background: transparent; font: inherit; font-size: 14px; color: var(--muted); cursor: pointer; }
+  }
+}
+
+@keyframes fadeIn{ from{ opacity: 0; } }
+@keyframes slideUp{ from{ transform: translateY(100%); } }

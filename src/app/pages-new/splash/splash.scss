@@ -1,0 +1,122 @@
+.splash{
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  background:#ffffff;
+  z-index: 9999;
+}
+
+/* ================= Splash giao diện MỚI =================
+   Timeline:
+   0.00 – 0.45s : đứng yên, chấm xanh đậm (knob) bên trái, chấm xanh nhạt bên phải
+   0.45 – 1.05s : gạt công tắc: knob chạy sang phải, chấm nhạt kéo dài rồi co lại bên trái
+   1.15 – 1.75s : chữ W và N trượt ra hai bên -> thành chữ "WON" */
+.splash.splash-new{
+  --navy: #0a2899;
+  --knob: 27px;          /* đường kính chấm đậm = chiều cao chữ hoa */
+  --travel: 13px;        /* quãng đường knob chạy */
+  --track-h: 22px;       /* chấm nhạt nhỏ hơn chấm đậm */
+
+  background: linear-gradient(180deg, #d4e9fd 0%, #e6f2fe 50%, #ffffff 100%);
+  gap: 0;
+
+  .mark{
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .switch{
+    position: relative;
+    display: block;
+    width: calc(var(--knob) + var(--travel));
+    height: var(--knob);
+  }
+
+  .track{
+    position: absolute;
+    top: calc((var(--knob) - var(--track-h)) / 2);
+    height: var(--track-h);
+    border-radius: 999px;
+    background: #a9ecf8;
+    /* Trạng thái đầu: tròn, nằm bên phải, bị knob đè một phần */
+    left: calc(var(--knob) + var(--travel) - var(--track-h));
+    width: var(--track-h);
+    animation: won-track .6s cubic-bezier(.65, 0, .35, 1) .45s forwards;
+  }
+
+  .knob{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--knob);
+    height: var(--knob);
+    border-radius: 50%;
+    background: var(--navy);
+    box-shadow: 0 1px 3px rgba(10, 40, 153, .25);
+    animation: won-knob .6s cubic-bezier(.65, 0, .35, 1) .45s forwards;
+  }
+
+  .letter{
+    position: absolute;
+    top: 50%;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-weight: 900;
+    font-size: 38px;
+    line-height: 1;
+    color: var(--navy);
+    letter-spacing: -1px;
+    opacity: 0;
+    animation: won-letter .6s cubic-bezier(.22, 1, .36, 1) 1.15s forwards;
+  }
+  /* W sát mép trái chấm nhạt, N sát mép phải knob */
+  .w{ right: calc(100% + 2px); --from: 14px; }
+  .n{ left: calc(100% + 1px);  --from: -14px; }
+
+  .build{ color: #7f93b3; }
+}
+
+@keyframes won-knob{
+  to{ transform: translateX(var(--travel)); }
+}
+@keyframes won-track{
+  /* giữa chừng kéo dài thành viên thuốc, cuối co lại thành pill ngắn bên trái */
+  50%{  left: 0; width: calc(var(--knob) + var(--travel)); }
+  100%{ left: 0; width: calc(var(--track-h) + 4px);
+        background: linear-gradient(90deg, #7fd8f5 0%, #b8f0fb 100%); }
+}
+@keyframes won-letter{
+  from{ opacity: 0; transform: translate(var(--from), -50%); }
+  to{   opacity: 1; transform: translate(0, -50%); }
+}
+
+/* Người dùng tắt chuyển động: hiện ngay trạng thái cuối */
+@media (prefers-reduced-motion: reduce){
+  .splash-new .track,
+  .splash-new .knob,
+  .splash-new .letter{
+    animation-duration: 1ms;
+    animation-delay: 0s;
+  }
+}
+
+/* Mã build: chữ nhỏ, mờ, nằm sát đáy (trên home indicator) */
+.build{
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+  text-align: center;
+  font-size: 11px;
+  color: #9a9a9a;
+  opacity: 0.6;
+  letter-spacing: 0.5px;
+  pointer-events: none;
+}

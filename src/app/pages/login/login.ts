@@ -14,6 +14,7 @@ import { MatIconModule } from '@angular/material/icon';
 
 import { AuthService } from '../../core/auth';
 import { LoadingService } from '../../core/loading';
+import { UiModeService } from '../../core/ui-mode';
 
 @Component({
   selector: 'app-login',
@@ -34,8 +35,15 @@ export class LoginComponent implements OnInit, OnDestroy {
   private router = inject(Router);
   private loading = inject(LoadingService);
   private doc = inject(DOCUMENT);
+  readonly uiMode = inject(UiModeService);
 
   pw = '';
+
+  /** Đổi giao diện cũ <-> mới rồi phát lại màn splash để thấy ngay giao diện vừa chọn */
+  toggleUi(): void {
+    this.uiMode.toggle();
+    this.router.navigateByUrl('/');
+  }
   readonly error = signal('');
   readonly busy = signal(false);
 

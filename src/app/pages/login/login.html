@@ -2,6 +2,13 @@
   <div class="top">
     <div class="lang">VN</div>
     <img ngSrc="won-icon-white.png" alt="WON" width="140" height="88" priority class="brand" />
+    <button type="button"
+            class="uiToggle"
+            [class.isNew]="uiMode.isNew()"
+            (click)="toggleUi()"
+            [attr.aria-label]="uiMode.isNew() ? 'Đang dùng giao diện mới, chạm để chuyển sang giao diện cũ' : 'Đang dùng giao diện cũ, chạm để chuyển sang giao diện mới'">
+      {{ uiMode.isNew() ? 'UI mới' : 'UI cũ' }}
+    </button>
   </div>
 
   <div class="avatarWrap">

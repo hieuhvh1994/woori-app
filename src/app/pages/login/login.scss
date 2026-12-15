@@ -54,6 +54,38 @@
     opacity: .95;
   }
 
+  /* Nút chuyển giao diện cũ / mới: pill đối xứng với .lang ở góc phải */
+  .uiToggle{
+    position: absolute;
+    right: 16px;
+
+    appearance: none;
+    border: 1px solid rgba(255,255,255,.95);
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: .3px;
+    white-space: nowrap;
+
+    height: 25px;
+    padding: 0 12px;
+    border-radius: 999px;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .2s, color .2s;
+
+    /* Giao diện mới đang bật: pill trắng đặc giống .lang */
+    &.isNew{
+      background: #fff;
+      color: var(--bgBlue);
+    }
+  }
+
   .brand{ height:auto; width:90px; transform: translateX(3px);}
 
   .avatarWrap {
