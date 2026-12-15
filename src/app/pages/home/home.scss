@@ -8,12 +8,12 @@
   height: 100vh;                     /* fallback */
   height: max(100vh, 100dvh);
   box-sizing: border-box;
-  /* Chừa chỗ cho header fixed: safe-area + 10 (padding trên) + 35 (height) + 8 (padding dưới) */
-  padding-top: calc(env(safe-area-inset-top) + 53px);
+  /* Chừa chỗ cho header fixed: safe-area + 20 (padding trên) + 35 (height) + 8 (padding dưới) */
+  padding-top: calc(env(safe-area-inset-top) + 63px);
 
-  /* iOS 26+/27: WebKit chỉ bỏ hiệu ứng blur ở mép trên (scroll edge effect) khi có phần tử
-     position:fixed, nền đặc, phủ mép trên viewport. Header sticky nằm trong .home (vùng cuộn con)
-     không được nhận diện -> phần đầu app bị mờ. Vì vậy header phải là fixed. */
+  /* iOS 26+/27: hệ thống phủ hiệu ứng blur (scroll edge effect) dưới status bar, lan xuống
+     quá safe-area một đoạn. Header fixed nền đặc vẫn không tắt được hoàn toàn, nên đẩy
+     logo / tìm kiếm / avatar xuống thêm (padding trên 20px thay vì 10px) để ra khỏi dải mờ. */
   .header{
     position: fixed;
     top: 0;
@@ -24,7 +24,7 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: calc(env(safe-area-inset-top) + 10px) 14px 8px;
+    padding: calc(env(safe-area-inset-top) + 20px) 14px 8px;
     margin-top: 0;
     box-shadow: 0 1px 4px rgba(0,0,0,0.06);
     height: 35px;
