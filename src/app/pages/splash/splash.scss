@@ -21,3 +21,16 @@
   .text{ font-weight:900; font-size:34px; color:#153a9b; letter-spacing:1px; }
 }
 .sub{ color:#9a9a9a; font-weight:600; }
+/* Mã build: chữ nhỏ, mờ, nằm sát đáy (trên home indicator) */
+.build{
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+  text-align: center;
+  font-size: 11px;
+  color: #9a9a9a;
+  opacity: 0.6;
+  letter-spacing: 0.5px;
+  pointer-events: none;
+}
