@@ -1,4 +1,8 @@
 <div class="app-shell safe home">
+  <!-- iOS 26+/27: WebKit chỉ tô màu đặc cho vùng status bar khi có phần tử position:fixed chạm mép trên.
+       Header là sticky bên trong .home (vùng cuộn con) nên không được nhận diện
+       -> iOS phủ hiệu ứng blur (scroll edge effect) làm mờ phần đầu app. -->
+  <div class="top-edge" aria-hidden="true"></div>
   <div class="header">
     <!--    <div class="brand">DEMO</div>-->
     <img ngSrc="won-icon.png" alt="WON" width="140" height="88" priority class="brand"/>

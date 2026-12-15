@@ -9,6 +9,17 @@
   height: max(100vh, 100dvh);
   box-sizing: border-box;
 
+  .top-edge{
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: env(safe-area-inset-top, 0px);
+    background: #fff;   /* cùng màu header, nền đặc 100% để WebKit không blur */
+    z-index: 101;       /* trên .header (100) */
+    pointer-events: none;
+  }
+
   .header{
     position: sticky;
     top: 0;
