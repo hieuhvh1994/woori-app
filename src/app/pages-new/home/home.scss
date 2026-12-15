@@ -1,0 +1,322 @@
+/* ================= Trang chủ — giao diện MỚI ================= */
+:host{
+  --navy: #0a2899;
+  --blue: #2f6ff0;
+  --text: #1f2633;
+  --muted: #6b7486;
+  --pad: 20px;
+  --tabbar-h: 64px;
+  display: block;
+}
+
+.home{
+  /* body overflow:hidden -> trang tự cuộn; max(100vh,100dvh) để PWA iOS không hở khe ở home indicator */
+  height: 100vh;
+  height: max(100vh, 100dvh);
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  box-sizing: border-box;
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + var(--tabbar-h) + 40px);
+  background: linear-gradient(180deg, #e3f0ff 0px, #edf5ff 260px, #f3f7fd 520px);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+button{ font: inherit; color: inherit; }
+
+/* ---------- Header (dính trên cùng; đẩy nội dung xuống tránh vùng mờ iOS) ---------- */
+.top{
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(env(safe-area-inset-top, 0px) + 20px) 12px 6px var(--pad);
+  background: #e3f0ff;
+
+  .brand{ width: 112px; height: auto; display: block; margin: -22px 0 -22px -20px; }
+}
+
+.bell{
+  position: relative;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  mat-icon{ font-size: 28px; width: 28px; height: 28px; color: #3a4252; }
+  .dot{
+    position: absolute;
+    top: 9px;
+    right: 10px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ff4d4f;
+  }
+}
+
+/* ---------- Lời chào + minh hoạ ---------- */
+.hero{
+  position: relative;
+  height: 150px;
+  margin-top: -6px;
+
+  .greet{
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 34px var(--pad) 0;
+    .hi{ font-size: 15px; color: #4a5263; }
+    .name{ font-size: 15px; font-weight: 700; letter-spacing: .2px; }
+  }
+
+  .scene{
+    position: absolute;
+    right: 0;
+    bottom: -14px;
+    width: 54%;
+    max-width: 220px;
+    height: auto;
+  }
+}
+
+/* ---------- Thẻ tài khoản ---------- */
+.acc-wrap{ position: relative; z-index: 2; padding: 0 var(--pad); }
+
+.acc-track{
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: 18px;
+  &::-webkit-scrollbar{ display: none; }
+}
+
+.acc{
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  box-sizing: border-box;
+  background: #fff;
+  border-radius: 18px;
+  padding: 18px 18px 16px;
+  box-shadow: 0 6px 20px rgba(31, 57, 110, .07);
+
+  .acc-head{ display: flex; align-items: center; justify-content: space-between; }
+  .acc-name{
+    appearance: none; border: 0; background: none; padding: 0;
+    font-size: 15px; font-weight: 600; cursor: pointer; text-align: left;
+  }
+  .pager{
+    display: flex; gap: 4px;
+    i{ width: 5px; height: 5px; border-radius: 3px; background: #c6ccd6; transition: width .2s; }
+    i.on{ width: 14px; background: #3a4252; }
+  }
+
+  .acc-no{
+    display: flex; align-items: center; gap: 2px;
+    margin-top: 6px; font-size: 14px; color: var(--muted);
+  }
+  .acc-bal{
+    display: flex; align-items: center; justify-content: flex-end; gap: 2px;
+    margin-top: 14px;
+    strong{ font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .icon-btn mat-icon{ color: #9aa2b1; }
+  }
+  .acc-actions{ display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
+}
+
+.icon-btn{
+  appearance: none; border: 0; background: none; padding: 4px;
+  display: grid; place-items: center; cursor: pointer;
+  mat-icon{ font-size: 16px; width: 16px; height: 16px; color: var(--muted); }
+}
+
+.btn{
+  appearance: none; border: 0; cursor: pointer;
+  height: 40px; padding: 0 20px; border-radius: 20px;
+  font-size: 15px; font-weight: 600;
+  &.ghost{ background: #eceef1; color: #3a4252; }
+  &.solid{ background: var(--blue); color: #fff; }
+  &:active{ filter: brightness(.95); }
+}
+
+/* ---------- Khối có tiêu đề ---------- */
+.block{ padding: 0 var(--pad); margin-top: 30px; }
+.block-head{
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;
+  h2{ margin: 0; font-size: 17px; font-weight: 700; }
+}
+.link{
+  appearance: none; border: 0; background: none; padding: 4px 0; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 14px; color: var(--muted);
+  &.blue{ color: var(--blue); font-weight: 600; }
+  mat-icon{ font-size: 18px; width: 18px; height: 18px; }
+}
+
+/* ---------- Lưới dịch vụ ---------- */
+.svc-grid{ display: grid; grid-template-columns: repeat(4, 1fr); row-gap: 18px; column-gap: 6px; }
+.svc{
+  appearance: none; border: 0; background: none; padding: 0; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  .tile{
+    width: 54px; height: 54px; border-radius: 16px; background: #fff;
+    display: grid; place-items: center;
+    box-shadow: 0 3px 10px rgba(31, 57, 110, .06);
+    img{ width: 42px; height: 42px; object-fit: contain; }
+    mat-icon{ font-size: 32px; width: 32px; height: 32px; }
+  }
+  .lbl{ font-size: 12.5px; line-height: 1.3; text-align: center; color: #3a4252; }
+  &:active .tile{ transform: scale(.96); }
+}
+
+/* ---------- Banner ---------- */
+.promo{
+  position: relative;
+  overflow: hidden;
+  margin: 30px var(--pad) 0;
+  min-height: 136px;
+  border-radius: 20px;
+  padding: 20px;
+  box-sizing: border-box;
+  background: linear-gradient(135deg, #5b8cf0 0%, #3a63cf 100%);
+  color: #fff;
+  cursor: pointer;
+
+  .promo-txt{ position: relative; z-index: 1; max-width: 62%; }
+  h3{ margin: 0; font-size: 15px; font-weight: 700; line-height: 1.3; }
+  .date{ display: block; margin-top: 4px; font-size: 12px; opacity: .9; }
+  .more{
+    display: inline-flex; align-items: center; margin-top: 10px; font-size: 13px; font-weight: 600;
+    mat-icon{ font-size: 18px; width: 18px; height: 18px; }
+  }
+
+  .promo-art{ position: absolute; right: 18px; top: 50%; width: 110px; height: 110px; transform: translateY(-50%); }
+  .phone{
+    position: absolute; right: 12px; top: 0;
+    width: 58px; height: 108px; border-radius: 12px;
+    background: linear-gradient(160deg, #fff, #e6eefc);
+    border: 3px solid #1e2b4a;
+    transform: rotate(14deg);
+    display: grid; place-items: center;
+    b{ color: var(--navy); font-size: 13px; letter-spacing: .5px; transform: rotate(-8deg); }
+  }
+  .coin{
+    position: absolute; left: 4px; bottom: 16px;
+    width: 32px; height: 32px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: radial-gradient(circle at 35% 30%, #7fd3ff, #1f7ae0);
+    font-weight: 800; font-size: 16px; color: #fff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .2);
+  }
+}
+
+/* ---------- Điểm thưởng ---------- */
+.points{ display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 0 var(--pad); margin-top: 30px; }
+.pt{
+  position: relative; appearance: none; border: 0; cursor: pointer; text-align: left;
+  border-radius: 16px; padding: 16px; min-height: 76px;
+  display: flex; flex-direction: column; gap: 4px;
+  &.w{ background: #d6e7fd; }
+  &.c{ background: #f1e3fa; }
+  .pt-lbl{ font-size: 13px; color: #4a5263; }
+  strong{ font-size: 20px; font-weight: 700; }
+  .pt-ico{ position: absolute; right: 14px; top: 14px; width: 28px; height: 28px; }
+  .coin{
+    border-radius: 50%; display: grid; place-items: center;
+    background: radial-gradient(circle at 35% 30%, #7fd3ff, #1f7ae0);
+    font-weight: 800; font-size: 14px; color: #fff;
+  }
+  .gem{
+    background: linear-gradient(135deg, #c79bff, #7c4ddb);
+    clip-path: polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+  }
+}
+
+/* ---------- Báo cáo chi tiêu ---------- */
+.report{
+  background: #fff;
+  border-radius: 18px;
+  padding: 18px 18px 20px;
+  box-shadow: 0 6px 20px rgba(31, 57, 110, .05);
+
+  .muted{ font-size: 13px; color: var(--muted); }
+  .report-top{ display: flex; justify-content: space-between; align-items: center; }
+  .legend{
+    display: flex; gap: 10px; font-size: 12px; color: var(--muted);
+    span{ display: inline-flex; align-items: center; gap: 4px; }
+    i{ width: 7px; height: 7px; border-radius: 50%; }
+    .cur{ background: #6b7280; }
+    .prev{ background: #dfe5ec; }
+  }
+  .report-mid{ display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 0 12px; }
+  .cmp{
+    margin: 0; font-size: 15px; font-weight: 700; line-height: 1.35;
+    .dash{ color: #9aa2b1; }
+  }
+  .chart{ flex: 0 0 46%; height: 90px; }
+  .report-bottom{
+    display: flex; justify-content: space-between; align-items: center;
+    strong{ font-size: 14px; }
+  }
+}
+
+/* ---------- Thanh điều hướng dưới ---------- */
+.tabbar{
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: end;
+  height: var(--tabbar-h);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: #fff;
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -4px 16px rgba(31, 57, 110, .08);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+.tab{
+  appearance: none; border: 0; background: none; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 0 0 8px;
+  font-size: 11.5px; color: #8a92a3;
+  mat-icon{ font-size: 25px; width: 25px; height: 25px; color: #a3aab8; }
+  &.on{ color: var(--blue); font-weight: 600; mat-icon{ color: var(--blue); } }
+
+  &.qr{
+    .qr-btn{
+      width: 56px; height: 56px; margin-top: -26px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: radial-gradient(circle at 35% 30%, #4f8df7, #1f52d6);
+      border: 4px solid #fff;
+      box-shadow: 0 6px 14px rgba(31, 82, 214, .35);
+      mat-icon{ color: #fff; font-size: 28px; width: 28px; height: 28px; }
+    }
+  }
+}
+
+/* ---------- Toast ---------- */
+.toast{
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + var(--tabbar-h) + 16px);
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex; align-items: center; gap: 8px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: rgba(55, 60, 70, .94);
+  color: #fff;
+  font-size: 14px;
+  white-space: nowrap;
+  mat-icon{ color: #4ade80; font-size: 20px; width: 20px; height: 20px; }
+}

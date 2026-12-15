@@ -1,0 +1,29 @@
+@use '../form-page';
+
+/* Mật khẩu tài khoản 4 số: hiển thị dạng 4 chấm tròn, input thật nằm trong suốt phía trên */
+.pin{
+  position: relative;
+  display: flex;
+  gap: 14px;
+  padding: 6px 0 4px;
+
+  .dot{
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1.5px solid #b8bfcb;
+    box-sizing: border-box;
+    transition: background .12s, border-color .12s;
+    &.filled{ background: #2b3240; border-color: #2b3240; }
+  }
+
+  .pin-input{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    opacity: 0;
+    border: 0;
+    font-size: 16px;
+    caret-color: transparent;
+  }
+}

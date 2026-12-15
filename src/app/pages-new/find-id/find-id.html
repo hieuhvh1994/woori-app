@@ -1,0 +1,42 @@
+<div class="fp">
+  <header class="fp-header">
+    <button type="button" class="back" (click)="back()" aria-label="Quay lại"><mat-icon>chevron_left</mat-icon></button>
+    <span class="title">Tìm ID</span>
+  </header>
+
+  <form class="fp-body" (submit)="$event.preventDefault(); send()">
+    <h1 class="fp-h1">Nhập số điện thoại của bạn</h1>
+    <label class="field">
+      <span class="lbl">Số điện thoại</span>
+      <input #phoneInput type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10"
+             placeholder="Nhập số điện thoại của bạn" (input)="onPhone(phoneInput)" />
+    </label>
+  </form>
+
+  <footer class="fp-footer">
+    <button type="button" class="primary-btn" [disabled]="!canSend()" (click)="send()">Gửi mã xác thực</button>
+    <button type="button" class="footer-link" (click)="sheetOpen.set(true)">Tìm ID theo cách khác</button>
+  </footer>
+</div>
+
+@if (sheetOpen()) {
+  <div class="sheet-backdrop" (click)="sheetOpen.set(false)"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="otherWayTitle">
+    <div class="sheet-head">
+      <h2 id="otherWayTitle">Tìm ID theo cách khác</h2>
+      <button type="button" class="close" (click)="sheetOpen.set(false)" aria-label="Đóng"><mat-icon>close</mat-icon></button>
+    </div>
+    <button type="button" class="sheet-item" (click)="goAccount()">
+      Số tài khoản &amp; mật khẩu <mat-icon aria-hidden="true">chevron_right</mat-icon>
+    </button>
+    <button type="button" class="sheet-item" (click)="goEmail()">
+      Email <mat-icon aria-hidden="true">chevron_right</mat-icon>
+    </button>
+  </div>
+}
+
+@if (notFound()) {
+  <app-notice-dialog title="Số điện thoại chưa được đăng ký"
+                     message="Vui lòng kiểm tra lại số điện thoại hoặc tìm ID theo cách khác."
+                     (closed)="notFound.set(false)" />
+}

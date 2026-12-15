@@ -1,0 +1,12 @@
+@use '../form-page';
+
+.fp-body.center{ padding-top: 56px; }
+.fp-h1.tight{ margin: 10px 0 10px; }
+
+.mail-art{
+  display: inline-grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  mat-icon{ font-size: 64px; width: 64px; height: 64px; color: #2f6ff0; }
+}

@@ -17,6 +17,25 @@ export const routes: Routes = [
   // ---- Giao diện mới (chỉ khớp khi bật UI mới) ----
   { path: '', pathMatch: 'full', canMatch: [newUiOnly], component: SplashNewComponent },
   { path: 'login', canMatch: [newUiOnly], loadComponent: () => import('./pages-new/login/login').then(m => m.LoginNewComponent) },
+  // Các màn chỉ có ở giao diện mới (UI cũ không có -> '**' đưa về splash)
+  { path: 'login/password', canMatch: [newUiOnly], loadComponent: () => import('./pages-new/login-password/login-password').then(m => m.LoginPasswordComponent) },
+  { path: 'login/id', canMatch: [newUiOnly], loadComponent: () => import('./pages-new/login-id/login-id').then(m => m.LoginIdComponent) },
+  { path: 'verify', canMatch: [newUiOnly], loadComponent: () => import('./pages-new/verify/verify').then(m => m.VerifyComponent) },
+  { path: 'verify/sms', canMatch: [newUiOnly], loadComponent: () => import('./pages-new/verify-sms/verify-sms').then(m => m.VerifySmsComponent) },
+  { path: 'verify/email', canMatch: [newUiOnly], loadComponent: () => import('./pages-new/verify-email/verify-email').then(m => m.VerifyEmailComponent) },
+  { path: 'register', canMatch: [newUiOnly], loadComponent: () => import('./pages-new/register/register').then(m => m.RegisterNewComponent) },
+  { path: 'register/phone', canMatch: [newUiOnly], loadComponent: () => import('./pages-new/register-phone/register-phone').then(m => m.RegisterPhoneComponent) },
+  { path: 'register/exists', canMatch: [newUiOnly], loadComponent: () => import('./pages-new/register-exists/register-exists').then(m => m.RegisterExistsComponent) },
+  { path: 'find-id', canMatch: [newUiOnly], loadComponent: () => import('./pages-new/find-id/find-id').then(m => m.FindIdNewComponent) },
+  { path: 'find-id/email', canMatch: [newUiOnly], loadComponent: () => import('./pages-new/find-id-email/find-id-email').then(m => m.FindIdEmailComponent) },
+  { path: 'find-id/account', canMatch: [newUiOnly], loadComponent: () => import('./pages-new/find-id-account/find-id-account').then(m => m.FindIdAccountComponent) },
+  { path: 'forgot-password', canMatch: [newUiOnly], loadComponent: () => import('./pages-new/forgot-password/forgot-password').then(m => m.ForgotPasswordNewComponent) },
+  { path: 'mobile-otp', canMatch: [newUiOnly], loadComponent: () => import('./pages-new/mobile-otp/mobile-otp').then(m => m.MobileOtpNewComponent) },
+  { path: 'transfer', canMatch: [newUiOnly], canActivate: [authGuard], loadComponent: () => import('./pages-new/transfer/transfer').then(m => m.TransferNewComponent) },
+  { path: 'transfer/manual', canMatch: [newUiOnly], canActivate: [authGuard], loadComponent: () => import('./pages-new/transfer-manual/transfer-manual').then(m => m.TransferManualComponent) },
+  { path: 'transfer/amount', canMatch: [newUiOnly], canActivate: [authGuard], loadComponent: () => import('./pages-new/transfer-amount/transfer-amount').then(m => m.TransferAmountComponent) },
+  { path: 'favorites', canMatch: [newUiOnly], canActivate: [authGuard], loadComponent: () => import('./pages-new/favorites/favorites').then(m => m.FavoritesComponent) },
+  { path: 'home', canMatch: [newUiOnly], canActivate: [authGuard], loadComponent: () => import('./pages-new/home/home').then(m => m.HomeNewComponent) },
 
   // ---- Giao diện cũ (mặc định / dự phòng) ----
   { path: '', component: SplashComponent },

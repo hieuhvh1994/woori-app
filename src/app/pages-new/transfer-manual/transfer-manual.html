@@ -1,0 +1,71 @@
+<div class="fp">
+  <header class="fp-header">
+    <button type="button" class="back" (click)="back()" aria-label="Quay lại"><mat-icon>chevron_left</mat-icon></button>
+    <span class="title">Chuyển tiền</span>
+    <button type="button" class="hdr-right" (click)="soon()" aria-label="Chuyển đổi"><mat-icon>shuffle</mat-icon></button>
+  </header>
+
+  <form class="fp-body" (submit)="$event.preventDefault(); next()">
+    <div class="seg" role="tablist">
+      <button type="button" role="tab" [class.on]="mode() === 'account'" [attr.aria-selected]="mode() === 'account'" (click)="mode.set('account')">Đến tài khoản</button>
+      <button type="button" role="tab" [class.on]="mode() === 'card'" [attr.aria-selected]="mode() === 'card'" (click)="mode.set('card')">Đến số thẻ</button>
+    </div>
+
+    @if (mode() === 'account') {
+      <button type="button" class="field picker" (click)="sheetOpen.set(true)">
+        <span class="lbl">Ngân hàng</span>
+        @if (bank(); as b) {
+          <span class="val"><app-bank-logo [code]="b.code" [size]="26" />{{ b.name }}</span>
+        } @else {
+          <span class="val ph">Chọn ngân hàng</span>
+        }
+        <mat-icon class="chev" aria-hidden="true">expand_more</mat-icon>
+      </button>
+      <label class="field">
+        <span class="lbl">Số tài khoản</span>
+        <input #acc type="text" inputmode="numeric" autocomplete="off" placeholder="Nhập số tài khoản"
+               [value]="accountNo()" (input)="onDigits(acc, 19, 'account')" />
+      </label>
+    } @else {
+      <label class="field">
+        <span class="lbl">Số thẻ</span>
+        <input #card type="text" inputmode="numeric" autocomplete="off" placeholder="Nhập số thẻ"
+               [value]="cardDisplay()" (input)="onDigits(card, 19, 'card')" />
+      </label>
+    }
+  </form>
+
+  <footer class="fp-footer">
+    <button type="button" class="primary-btn" [disabled]="!canNext()" (click)="next()">Tiếp</button>
+  </footer>
+</div>
+
+@if (sheetOpen()) {
+  <div class="sheet-backdrop" (click)="sheetOpen.set(false)"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="bankTitle">
+    <div class="sheet-head">
+      <h2 id="bankTitle">Chọn ngân hàng</h2>
+      <button type="button" class="close" (click)="sheetOpen.set(false)" aria-label="Đóng"><mat-icon>close</mat-icon></button>
+    </div>
+    <label class="search">
+      <mat-icon aria-hidden="true">search</mat-icon>
+      <input #bq type="search" placeholder="Tìm ngân hàng" [value]="bankQuery()" (input)="bankQuery.set(bq.value)" />
+    </label>
+    <div class="bank-list">
+      @for (b of banks(); track b.code) {
+        <button type="button" class="bank" [class.on]="bank()?.code === b.code" (click)="pickBank(b)">
+          <app-bank-logo [code]="b.code" [size]="36" />
+          <span class="b-txt"><b>{{ b.name }}</b><small>{{ b.fullName }}</small></span>
+        </button>
+      } @empty {
+        <p class="none">Không tìm thấy ngân hàng.</p>
+      }
+    </div>
+  </div>
+}
+
+@if (notFound()) {
+  <app-notice-dialog title="Tài khoản không tồn tại"
+                     message="Vui lòng kiểm tra lại ngân hàng và số tài khoản người nhận."
+                     (closed)="notFound.set(false)" />
+}

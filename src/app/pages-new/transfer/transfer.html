@@ -1,0 +1,61 @@
+<div class="fp">
+  <header class="fp-header">
+    <button type="button" class="back" (click)="back()" aria-label="Quay lại"><mat-icon>chevron_left</mat-icon></button>
+    <span class="title">Chuyển tiền</span>
+    <button type="button" class="hdr-right" (click)="soon()" aria-label="Chuyển đổi"><mat-icon>shuffle</mat-icon></button>
+  </header>
+
+  <main class="body">
+    <h1 class="fp-h1">Chuyển tiền đến</h1>
+    <button type="button" class="dest" (click)="openManual()">Nhập thông tin chuyển khoản</button>
+    <div class="qr-row">
+      <button type="button" class="qr" (click)="openQr()"><mat-icon>qr_code_scanner</mat-icon>Mã QR</button>
+    </div>
+
+    <nav class="tabs" role="tablist">
+      @for (t of tabs; track t.id) {
+        <button #tb type="button" role="tab" class="tab" [class.on]="tab() === t.id" [attr.aria-selected]="tab() === t.id"
+                (click)="selectTab(t.id, tb)">{{ t.label }}</button>
+      }
+    </nav>
+
+    @if (tab() === 'contacts') {
+      <div class="empty">
+        <span class="book" aria-hidden="true"><mat-icon>contacts</mat-icon></span>
+        <p class="e-title">Không có số liên lạc nào khả dụng</p>
+        <p class="e-sub">Vui lòng cho phép truy cập danh bạ trên thiết bị để hiển thị liên hệ.</p>
+        <button type="button" class="e-btn" (click)="contactsNotice.set(true)">Đồng ý và tiếp tục</button>
+      </div>
+    } @else {
+      <label class="search">
+        <mat-icon aria-hidden="true">search</mat-icon>
+        <input #q type="search" placeholder="Nhập tên, số tài khoản, ngân hàng" [value]="query()" (input)="query.set(q.value)" />
+      </label>
+
+      <h2 class="sec">Tài khoản</h2>
+      @for (r of list(); track r.bankCode + r.accountNo) {
+        <div class="rcp">
+          <button type="button" class="rcp-main" (click)="choose(r)">
+            <app-bank-logo [code]="r.bankCode" />
+            <span class="rcp-txt">
+              <span class="rcp-name">{{ r.name }}</span>
+              <span class="rcp-sub">{{ r.accountNo }} | {{ bankName(r) }}</span>
+            </span>
+          </button>
+          <button type="button" class="star" [class.on]="svc.isSaved(r)" (click)="svc.toggleSaved(r)"
+                  [attr.aria-label]="svc.isSaved(r) ? 'Bỏ lưu' : 'Lưu người nhận'" [attr.aria-pressed]="svc.isSaved(r)">
+            <mat-icon>{{ svc.isSaved(r) ? 'star' : 'star_border' }}</mat-icon>
+          </button>
+        </div>
+      } @empty {
+        <p class="none">{{ tab() === 'saved' && !query() ? 'Chưa có người nhận nào được lưu. Bấm ☆ để lưu.' : 'Không tìm thấy kết quả phù hợp.' }}</p>
+      }
+    }
+  </main>
+</div>
+
+@if (contactsNotice()) {
+  <app-notice-dialog title="Chưa thể truy cập danh bạ"
+                     message="Trình duyệt trên thiết bị này chưa hỗ trợ cho ứng dụng web đọc danh bạ."
+                     (closed)="contactsNotice.set(false)" />
+}

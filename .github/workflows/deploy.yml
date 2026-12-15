@@ -38,7 +38,31 @@ jobs:
       - name: Clear gh-pages cache
         run: rm -rf node_modules/.cache/gh-pages
 
+      # Version dạng YYYYMMDD_N theo giờ Việt Nam.
+      # N = số lần đã deploy trong ngày (đếm commit trên nhánh gh-pages có ngày = hôm nay) + 1.
+      # Job deploy chạy tuần tự (concurrency ở trên) nên không bị trùng số.
+      - name: Compute build version
+        id: version
+        env:
+          TZ: Asia/Ho_Chi_Minh
+        run: |
+          TODAY=$(date +%Y%m%d)
+          COUNT=0
+          if git fetch --no-tags --depth=200 origin gh-pages:refs/remotes/origin/gh-pages; then
+            COUNT=$(git log origin/gh-pages --format=%cd --date=format-local:%Y%m%d | grep -c "^${TODAY}$" || true)
+          fi
+          VERSION="${TODAY}_$((COUNT + 1))"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "Build version: ${VERSION}"
+
+      - name: Write build version into app
+        run: |
+          FILE=src/app/core/build-info.ts
+          sed -i "s/^export const BUILD_VERSION = .*/export const BUILD_VERSION = '${{ steps.version.outputs.version }}';/" "$FILE"
+          grep -q "'${{ steps.version.outputs.version }}'" "$FILE" || { echo "Không ghi được version vào $FILE"; exit 1; }
+          cat "$FILE"
+
       - name: Deploy to gh-pages
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
-        run: npx ng deploy --base-href=/woori-app/ --no-silent
+        run: npx ng deploy --base-href=/woori-app/ --no-silent --message="Deploy ${{ steps.version.outputs.version }}"

@@ -1,0 +1,66 @@
+<div class="page">
+  <header class="fp-header">
+    <button type="button" class="back" (click)="back()" aria-label="Quay lại"><mat-icon>chevron_left</mat-icon></button>
+    <span class="title">Chuyển tiền</span>
+  </header>
+
+  @if (recipient) {
+    <section class="route">
+      <div class="row">
+        <app-bank-logo code="WOORI" [size]="48" />
+        <div class="txt">
+          <button type="button" class="src" (click)="sourceSheet.set(true)">
+            {{ source()?.id }} <mat-icon>expand_more</mat-icon>
+          </button>
+          <span class="sub">Số dư khả dụng: {{ source()?.balance | number }} VND</span>
+        </div>
+      </div>
+      <mat-icon class="arrow" aria-hidden="true">keyboard_double_arrow_down</mat-icon>
+      <div class="row">
+        <app-bank-logo [code]="recipient.bankCode" [size]="48" />
+        <div class="txt">
+          <span class="name">{{ recipient.name }}</span>
+          <span class="sub">{{ recipient.accountNo }} | {{ bankFullName }}</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="amount" aria-live="polite">
+      @if (digits()) {
+        <span class="val" [class.err]="overBalance()">{{ amount() | number }}<small> VND</small></span><span class="caret"></span>
+        @if (overBalance()) { <p class="msg">Số dư không đủ để thực hiện giao dịch.</p> }
+      } @else {
+        <span class="caret"></span><span class="ph">Bạn muốn chuyển bao nhiêu?</span>
+      }
+    </section>
+
+    <section class="pad">
+      <div class="chips">
+        @for (q of quick; track q) {
+          <button type="button" class="chip" (click)="setQuick(q)">{{ q | number }}</button>
+        }
+      </div>
+      <div class="keys">
+        @for (k of keys; track k) {
+          <button type="button" class="key" (click)="press(k)" [attr.aria-label]="k === 'del' ? 'Xoá' : k">
+            @if (k === 'del') { <mat-icon>arrow_back</mat-icon> } @else { {{ k }} }
+          </button>
+        }
+      </div>
+      <button type="button" class="primary-btn" [disabled]="!canConfirm()" (click)="confirm()">Xác nhận</button>
+    </section>
+  }
+</div>
+
+@if (sourceSheet()) {
+  <div class="sheet-backdrop" (click)="sourceSheet.set(false)"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="srcTitle">
+    <h2 id="srcTitle">Chọn tài khoản nguồn</h2>
+    @for (a of sources; track a.id) {
+      <button type="button" class="acc" [class.on]="a.id === source()?.id" (click)="pickSource(a)">
+        <span><b>{{ a.id }}</b><small>{{ a.name }} · {{ a.balance | number }} {{ a.currency }}</small></span>
+        @if (a.id === source()?.id) { <mat-icon>check</mat-icon> }
+      </button>
+    }
+  </div>
+}

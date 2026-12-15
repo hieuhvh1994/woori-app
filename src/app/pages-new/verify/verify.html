@@ -1,0 +1,27 @@
+<div class="fp">
+  <header class="fp-header">
+    <button type="button" class="back" (click)="back()" aria-label="Quay lại"><mat-icon>chevron_left</mat-icon></button>
+  </header>
+
+  <div class="fp-body">
+    <h1 class="fp-h1">Xác thực tài khoản</h1>
+
+    <button type="button" class="opt" (click)="go('sms')">
+      <span class="ico sms" aria-hidden="true"><mat-icon>sms</mat-icon></span>
+      <span class="txt">
+        <span class="name">Xác thực qua SMS</span>
+        <span class="val">{{ phone }}</span>
+      </span>
+      <mat-icon class="chev" aria-hidden="true">chevron_right</mat-icon>
+    </button>
+
+    <button type="button" class="opt" (click)="go('email')">
+      <span class="ico mail" aria-hidden="true"><mat-icon>drafts</mat-icon></span>
+      <span class="txt">
+        <span class="name">Xác thực qua Email</span>
+        <span class="val">{{ email }}</span>
+      </span>
+      <mat-icon class="chev" aria-hidden="true">chevron_right</mat-icon>
+    </button>
+  </div>
+</div>

@@ -1,0 +1,37 @@
+<div class="fp">
+  <header class="fp-header">
+    <button type="button" class="back" (click)="back()" aria-label="Quay lại"><mat-icon>chevron_left</mat-icon></button>
+    <span class="title">Tìm ID</span>
+  </header>
+
+  <form class="fp-body" (submit)="$event.preventDefault(); find()">
+    <h1 class="fp-h1">Nhập số tài khoản và mật khẩu tài khoản</h1>
+    <label class="field">
+      <span class="lbl">Số tài khoản</span>
+      <input #accInput type="text" inputmode="numeric" autocomplete="off" maxlength="20"
+             placeholder="Nhập số tài khoản" (input)="onAccount(accInput)" />
+    </label>
+
+    <label class="field pin-field">
+      <span class="lbl">Mật khẩu tài khoản</span>
+      <span class="pin" [class.focused]="pinFocused()">
+        @for (i of slots; track i) {
+          <span class="dot" [class.filled]="i < pin().length"></span>
+        }
+        <input #pinInput class="pin-input" type="password" inputmode="numeric" autocomplete="off"
+               maxlength="4" aria-label="Mật khẩu tài khoản 4 số"
+               (input)="onPin(pinInput)" (focus)="pinFocused.set(true)" (blur)="pinFocused.set(false)" />
+      </span>
+    </label>
+  </form>
+
+  <footer class="fp-footer">
+    <button type="button" class="primary-btn" [disabled]="!canFind()" (click)="find()">Tìm ID</button>
+  </footer>
+</div>
+
+@if (notFound()) {
+  <app-notice-dialog title="Không tìm thấy ID"
+                     message="Không có ID nào khớp với thông tin đã nhập. Vui lòng kiểm tra lại."
+                     (closed)="notFound.set(false)" />
+}

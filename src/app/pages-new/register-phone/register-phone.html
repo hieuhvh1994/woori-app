@@ -1,0 +1,37 @@
+<div class="fp">
+  <header class="fp-header">
+    <button type="button" class="back" (click)="back()" aria-label="Quay lại"><mat-icon>chevron_left</mat-icon></button>
+    <span class="title">Xác minh số điện thoại</span>
+  </header>
+
+  <form class="fp-body" (submit)="$event.preventDefault(); next()">
+    <h1 class="fp-h1">Nhập thông tin đăng ký của bạn</h1>
+
+    <label class="field">
+      <span class="lbl">Số điện thoại</span>
+      <input #phoneInput type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10"
+             placeholder="Nhập số điện thoại của bạn" (input)="onPhone(phoneInput)" />
+    </label>
+
+    <button type="button" class="agree-all" role="checkbox" [attr.aria-checked]="allChecked()" (click)="toggleAll()">
+      <span class="circle" [class.on]="allChecked()" aria-hidden="true"><mat-icon>check</mat-icon></span>
+      <span class="agree-txt">Tôi đã đọc, hiểu và đồng ý với các Điều khoản &amp; Điều kiện</span>
+    </button>
+
+    <ul class="terms">
+      @for (t of terms; track t; let i = $index) {
+        <li>
+          <button type="button" class="term" role="checkbox" [attr.aria-checked]="checked()[i]" (click)="toggle(i)">
+            <mat-icon class="tick" [class.on]="checked()[i]" aria-hidden="true">check</mat-icon>
+            <span class="term-txt">{{ t }}</span>
+            <mat-icon class="chev" aria-hidden="true">chevron_right</mat-icon>
+          </button>
+        </li>
+      }
+    </ul>
+  </form>
+
+  <footer class="fp-footer">
+    <button type="button" class="primary-btn" [disabled]="!canNext()" (click)="next()">Tiếp</button>
+  </footer>
+</div>

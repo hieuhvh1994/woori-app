@@ -30,7 +30,7 @@
   z-index: 0;
   top: calc(env(safe-area-inset-top, 0px) + 40px);
   right: 0;
-  width: 60%;
+  width: 66%;
   height: 330px;
   pointer-events: none;
   /* mờ dần sang TRÁI để hoà vào nền */
@@ -43,10 +43,10 @@
     height: 100%;
     /* Cắt ảnh: chỉ lấy phần tòa tháp + biển hiệu, bỏ bớt trời bên trái */
     object-fit: cover;
-    object-position: 62% 30%;
+    object-position: 78% 30%;
     /* mờ nhẹ ở mép TRÊN, mờ dần xuống DƯỚI để chữ "Dịch vụ ưa thích" nằm trên nền sáng */
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 58%, transparent 100%);
-            mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 58%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 66%, transparent 96%);
+            mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 66%, transparent 96%);
   }
 }
 
@@ -289,87 +289,49 @@
   .shield{ background: #fff; color: #1d4fb8; }
 }
 
-/* ---------- Bottom sheet đăng nhập ---------- */
-.sheet-backdrop{
+/* ---------- Hộp thoại Face ID thất bại ---------- */
+.dlg-backdrop{
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: rgba(15, 23, 42, .4);
+  background: rgba(15, 23, 42, .45);
   animation: fadeIn .2s ease-out;
 }
 
-.sheet{
+.dlg{
   position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
   z-index: 1001;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(calc(100% - 48px), 340px);
+  box-sizing: border-box;
   background: #fff;
-  border-radius: 24px 24px 0 0;
-  padding: 8px var(--pad) calc(env(safe-area-inset-bottom, 0px) + 20px);
-  box-shadow: 0 -8px 24px rgba(0,0,0,.12);
-  animation: slideUp .28s cubic-bezier(.22, 1, .36, 1);
+  border-radius: 20px;
+  padding: 24px 16px 16px;
+  box-shadow: 0 12px 32px rgba(0,0,0,.18);
+  animation: popIn .22s cubic-bezier(.22, 1, .36, 1);
 
-  .grabber{ width: 40px; height: 5px; border-radius: 3px; background: #d9dee8; margin: 0 auto 10px; }
+  h3{ margin: 0 0 12px; padding: 0 2px; font-size: 17px; font-weight: 700; color: var(--text); }
+  p{ margin: 0 0 22px; padding: 0 2px; font-size: 14px; color: var(--muted); }
+}
 
-  .sheet-head{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    .sheet-title{ font-size: 18px; font-weight: 700; }
-    .close{ appearance: none; border: 0; background: transparent; padding: 4px; cursor: pointer; color: var(--muted); }
-  }
+.dlg-btn{
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 48px;
+  border: 0;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
 
-  .sheet-name{ margin: 6px 0 16px; color: var(--muted); font-size: 14px; }
-
-  .pw-row{ display: flex; gap: 10px; margin-bottom: 12px; }
-
-  .pw{
-    flex: 1;
-    min-width: 0;
-    height: 48px;
-    padding: 0 14px;
-    border-radius: 12px;
-    border: 1px solid #d6deeb;
-    background: #f7f9fc;
-    font: inherit;
-    font-size: 16px; /* >=16px để iOS không tự zoom khi focus */
-    outline: none;
-    &:focus{ border-color: var(--blue); background: #fff; }
-  }
-
-  .faceid{
-    appearance: none;
-    flex: 0 0 72px;
-    height: 48px;
-    border-radius: 12px;
-    border: 1px solid #d6deeb;
-    background: #fff;
-    color: var(--blue);
-    font: inherit;
-    font-size: 11px;
-    font-weight: 600;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    mat-icon{ font-size: 22px; width: 22px; height: 22px; }
-    &:disabled{ color: #a3adbf; }
-  }
-
-  .err{ color: #d93025; font-size: 13px; margin: -4px 0 10px; }
-
-  .links{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    margin-top: 14px;
-    color: #c0c7d4;
-    button{ appearance: none; border: 0; background: transparent; font: inherit; font-size: 14px; color: var(--muted); cursor: pointer; }
-  }
+  & + &{ margin-top: 10px; }
+  &.primary{ background: var(--blue); color: #fff; }
+  &.secondary{ background: #eef1f5; color: #3a4252; }
 }
 
 @keyframes fadeIn{ from{ opacity: 0; } }
-@keyframes slideUp{ from{ transform: translateY(100%); } }
+@keyframes popIn{ from{ opacity: 0; transform: translate(-50%, -46%) scale(.96); } }

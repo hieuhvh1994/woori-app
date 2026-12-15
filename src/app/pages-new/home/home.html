@@ -1,0 +1,172 @@
+<div class="home">
+  <header class="top">
+    <img class="brand" src="won-icon.png" alt="WON" />
+    <button type="button" class="bell" (click)="goNotifications()" aria-label="Thông báo">
+      <mat-icon>notifications_none</mat-icon>
+      <span class="dot" aria-hidden="true"></span>
+    </button>
+  </header>
+
+  <!-- Phần chào + hình minh hoạ -->
+  <section class="hero">
+    <div class="greet">
+      <span class="hi">Xin chào,</span>
+      <span class="name">{{ username }}</span>
+    </div>
+    <svg class="scene" viewBox="0 0 220 170" aria-hidden="true">
+      <!-- dây bóng -->
+      <g stroke="#9fb3cc" stroke-width="1" fill="none">
+        <path d="M118 128 L96 58" /><path d="M118 128 L112 40" /><path d="M118 128 L130 34" />
+        <path d="M118 128 L146 50" /><path d="M118 128 L160 70" /><path d="M118 128 L84 76" />
+      </g>
+      <!-- bóng bay -->
+      <circle cx="84" cy="70" r="14" fill="#ff9fc7" />
+      <circle cx="96" cy="50" r="15" fill="#ffd84d" />
+      <circle cx="112" cy="32" r="16" fill="#8ad7ff" />
+      <circle cx="132" cy="26" r="15" fill="#c9a6ff" />
+      <circle cx="148" cy="44" r="16" fill="#3b82f6" />
+      <circle cx="162" cy="64" r="14" fill="#34d399" />
+      <circle cx="124" cy="52" r="13" fill="#ff7a7a" />
+      <!-- đồi cỏ -->
+      <path d="M0 150 Q60 128 120 146 T220 140 V170 H0 Z" fill="#bfe7b4" />
+      <path d="M0 160 Q80 144 150 158 T220 154 V170 H0 Z" fill="#a6dc98" />
+      <!-- cây -->
+      <rect x="40" y="132" width="3" height="14" fill="#8a6a4f" />
+      <circle cx="41.5" cy="128" r="8" fill="#7cc8a0" />
+      <rect x="196" y="128" width="3" height="14" fill="#8a6a4f" />
+      <circle cx="197.5" cy="124" r="7" fill="#7cc8a0" />
+      <!-- hộp quà buộc bóng -->
+      <rect x="110" y="128" width="16" height="14" rx="2" fill="#ff8a65" />
+      <rect x="116.5" y="128" width="3" height="14" fill="#ffe08a" />
+    </svg>
+  </section>
+
+  <!-- Thẻ tài khoản (vuốt ngang) -->
+  <section class="acc-wrap">
+    <div class="acc-track" #track (scroll)="onAccScroll(track)">
+      @for (a of accounts; track a.id) {
+        <article class="acc">
+          <div class="acc-head">
+            <button type="button" class="acc-name" (click)="openAccount(a)">{{ a.name }}</button>
+            @if (accounts.length > 1) {
+              <span class="pager" aria-hidden="true">
+                @for (x of accounts; track x.id) { <i [class.on]="$index === accIndex()"></i> }
+              </span>
+            }
+          </div>
+          <div class="acc-no">
+            <span>{{ a.id }}</span>
+            <button type="button" class="icon-btn" (click)="copyAccount(a)" aria-label="Sao chép số tài khoản">
+              <mat-icon>content_copy</mat-icon>
+            </button>
+          </div>
+          <div class="acc-bal">
+            @if (balanceVisible()) {
+              <strong>{{ a.balance | number }} {{ a.currency }}</strong>
+            } @else {
+              <strong>*** *** {{ a.currency }}</strong>
+            }
+            <button type="button" class="icon-btn" (click)="balanceVisible.set(!balanceVisible())"
+                    [attr.aria-label]="balanceVisible() ? 'Ẩn số dư' : 'Hiện số dư'">
+              <mat-icon>{{ balanceVisible() ? 'visibility_off' : 'visibility' }}</mat-icon>
+            </button>
+          </div>
+          <div class="acc-actions">
+            <button type="button" class="btn ghost" (click)="goMyQr()">QR của tôi</button>
+            <button type="button" class="btn solid" (click)="goTransfer()">Chuyển tiền</button>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- Dịch vụ ưa thích -->
+  <section class="block">
+    <div class="block-head">
+      <h2>Dịch vụ ưa thích</h2>
+      <button type="button" class="link blue" (click)="goCustomize()">Tùy chỉnh <mat-icon>tune</mat-icon></button>
+    </div>
+    <div class="svc-grid">
+      @for (s of services(); track s.id) {
+        <button type="button" class="svc" (click)="openService(s)">
+          <span class="tile">
+            @if (s.image) { <img [src]="s.image" alt="" /> } @else { <mat-icon [style.color]="s.color">{{ s.icon }}</mat-icon> }
+          </span>
+          <span class="lbl">{{ s.label }}</span>
+        </button>
+      }
+    </div>
+  </section>
+
+  <!-- Banner khuyến mãi -->
+  <section class="promo" role="button" tabindex="0" (click)="soon()" (keydown.enter)="soon()">
+    <div class="promo-txt">
+      <h3>BẬT WON MỚI, BẬT NGÀN ƯU ĐÃI</h3>
+      <span class="date">19/11/2026 - 28/02/2027</span>
+      <span class="more">Tìm hiểu thêm <mat-icon>chevron_right</mat-icon></span>
+    </div>
+    <div class="promo-art" aria-hidden="true">
+      <span class="phone"><b>WON</b></span>
+      <span class="coin">W</span>
+    </div>
+  </section>
+
+  <!-- Điểm thưởng -->
+  <section class="points">
+    <button type="button" class="pt w" (click)="soon()">
+      <span class="pt-lbl">W Point</span>
+      <strong>{{ wPoint | number }}P</strong>
+      <span class="pt-ico coin" aria-hidden="true">W</span>
+    </button>
+    <button type="button" class="pt c" (click)="soon()">
+      <span class="pt-lbl">Card Point</span>
+      <strong>{{ cardPoint | number }}P</strong>
+      <span class="pt-ico gem" aria-hidden="true"></span>
+    </button>
+  </section>
+
+  <!-- Báo cáo chi tiêu -->
+  <section class="block">
+    <div class="block-head">
+      <h2>Báo cáo chi tiêu</h2>
+      <button type="button" class="link" (click)="goHistory()">Xem chi tiết <mat-icon>chevron_right</mat-icon></button>
+    </div>
+    <article class="report">
+      <div class="report-top">
+        <span class="muted">{{ today }}</span>
+        <span class="legend">
+          <span><i class="cur"></i>{{ curMonthLabel }}</span>
+          <span><i class="prev"></i>{{ prevMonthLabel }}</span>
+        </span>
+      </div>
+      <div class="report-mid">
+        <p class="cmp">Chi tiêu <span [class.dash]="compareText() === '--'">{{ compareText() }}</span><br />so với tháng trước</p>
+        <svg class="chart" viewBox="0 0 150 90" preserveAspectRatio="none" aria-hidden="true">
+          <path [attr.d]="chart.prevArea" fill="#e9edf2" stroke="#d8dee6" stroke-width="1" />
+          <path [attr.d]="chart.curPath" fill="none" stroke="#6b7280" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          <circle [attr.cx]="chart.dot.x" [attr.cy]="chart.dot.y" r="6" fill="#6b7280" fill-opacity=".2" />
+          <circle [attr.cx]="chart.dot.x" [attr.cy]="chart.dot.y" r="3.5" fill="#6b7280" />
+        </svg>
+      </div>
+      <div class="report-bottom">
+        <span class="muted">Chi tiêu</span>
+        <strong>{{ spentThisMonth | number }} VND</strong>
+      </div>
+    </article>
+  </section>
+</div>
+
+<!-- Thanh điều hướng dưới -->
+<nav class="tabbar" aria-label="Điều hướng chính">
+  <button type="button" class="tab on" aria-current="page"><mat-icon>home</mat-icon><span>Trang chủ</span></button>
+  <button type="button" class="tab" (click)="nav('products')"><mat-icon>shopping_bag</mat-icon><span>Sản phẩm</span></button>
+  <button type="button" class="tab qr" (click)="nav('qr')" aria-label="Quét mã QR">
+    <span class="qr-btn"><mat-icon>qr_code_scanner</mat-icon></span><span>QR</span>
+  </button>
+  <button type="button" class="tab" (click)="nav('offers')"><mat-icon>redeem</mat-icon><span>Ưu đãi</span></button>
+  <button type="button" class="tab" (click)="nav('all')"><mat-icon>grid_view</mat-icon><span>Tất cả</span></button>
+</nav>
+
+@if (toast()) {
+  <div class="toast" role="status"><mat-icon>check_circle</mat-icon>{{ toast() }}</div>
+}

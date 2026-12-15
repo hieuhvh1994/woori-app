@@ -1,0 +1,25 @@
+<div class="fp">
+  <header class="fp-header">
+    <button type="button" class="back" (click)="back()" aria-label="Quay lại"><mat-icon>chevron_left</mat-icon></button>
+    <span class="title">Tìm ID</span>
+  </header>
+
+  <form class="fp-body" (submit)="$event.preventDefault(); send()">
+    <h1 class="fp-h1">Nhập email của bạn</h1>
+    <label class="field">
+      <span class="lbl">Email</span>
+      <input #emailInput type="email" inputmode="email" autocomplete="email" autocapitalize="off"
+             placeholder="Nhập email của bạn" (input)="email.set(emailInput.value)" />
+    </label>
+  </form>
+
+  <footer class="fp-footer">
+    <button type="button" class="primary-btn" [disabled]="!canSend()" (click)="send()">Gửi mã xác thực</button>
+  </footer>
+</div>
+
+@if (notFound()) {
+  <app-notice-dialog title="Email chưa được đăng ký"
+                     message="Vui lòng kiểm tra lại email hoặc tìm ID theo cách khác."
+                     (closed)="notFound.set(false)" />
+}

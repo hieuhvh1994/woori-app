@@ -1,0 +1,47 @@
+<div class="fp">
+  <header class="fp-header">
+    <button type="button" class="back" (click)="back()" aria-label="Quay lại"><mat-icon>chevron_left</mat-icon></button>
+  </header>
+
+  <div class="fp-body center">
+    <h1 class="fp-h1 tight">Xác thực qua SMS</h1>
+    <p class="sub">
+      Mã xác thực đã gửi tới số <span class="hl">{{ maskedPhone }}</span>.<br />
+      Vui lòng nhập mã xác thực để tiếp tục.
+    </p>
+
+    <!-- 1 input thật (trong suốt) phủ lên 6 ô hiển thị -> hỗ trợ dán mã & tự điền mã SMS trên iOS -->
+    <div class="otp" [class.invalid]="invalid()">
+      @for (i of slots; track i) {
+        <span class="box"
+              [class.active]="focused() && i === activeIndex()"
+              [class.filled]="i < code().length">
+          @if (i < code().length) {
+            {{ code()[i] }}
+          } @else if (focused() && i === activeIndex()) {
+            <span class="caret" aria-hidden="true"></span>
+          }
+        </span>
+      }
+      <input #otpInput class="otp-input" type="text" inputmode="numeric" pattern="[0-9]*"
+             autocomplete="one-time-code" maxlength="6" aria-label="Mã xác thực 6 số"
+             [attr.aria-invalid]="invalid()"
+             (input)="onInput(otpInput)" (focus)="focused.set(true)" (blur)="focused.set(false)" />
+    </div>
+
+    @if (invalid()) {
+      <div class="otp-error" role="alert">
+        <p class="otp-error-title"><mat-icon aria-hidden="true">error</mat-icon> Mã không đúng.</p>
+        <p class="otp-error-sub">Vui lòng kiểm tra lại</p>
+      </div>
+    }
+
+    @if (!countdown.expired()) {
+      <div class="timer">Thời gian còn lại <b>{{ countdown.text() }}</b></div>
+    } @else {
+      <button type="button" class="resend-pill" (click)="resend()">
+        <mat-icon aria-hidden="true">refresh</mat-icon> Gửi lại mã
+      </button>
+    }
+  </div>
+</div>

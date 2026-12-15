@@ -1,0 +1,127 @@
+@use '../form-page';
+
+.body{ flex: 1 0 auto; padding: 24px 0 24px; }
+
+.info{
+  display: flex;
+  gap: 10px;
+  margin: 0 var(--pad);
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: #f1f4f6;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: #3a4252;
+  mat-icon{ flex: none; font-size: 20px; width: 20px; height: 20px; color: #5f6673; margin-top: 1px; }
+}
+
+.grid{
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 14px;
+  padding: 0 calc(var(--pad) - 6px);
+  &.top{ padding-top: 26px; padding-bottom: 26px; }
+}
+
+.cat{
+  border-top: 10px solid #f3f5f8;
+  padding-top: 24px;
+  padding-bottom: 12px;
+  h2{ margin: 0 var(--pad) 16px; font-size: 18px; font-weight: 700; }
+}
+
+.item{
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0 4px;
+  width: 25%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font: inherit;
+  color: var(--text);
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+
+  .tile{
+    position: relative;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(31, 57, 110, .08);
+    display: grid;
+    place-items: center;
+    img{ width: 42px; height: 42px; object-fit: contain; pointer-events: none; }
+    mat-icon{ font-size: 32px; width: 32px; height: 32px; }
+  }
+  .lbl{ font-size: 13px; line-height: 1.3; text-align: center; font-weight: 500; }
+
+  /* Dịch vụ cố định: mờ, không thao tác */
+  &.fixed{
+    cursor: default;
+    .tile{ background: #eef4fd; box-shadow: none; img, mat-icon{ opacity: .55; } }
+    .lbl{ color: #a3aab8; }
+  }
+
+  &.empty .tile{ background: transparent; box-shadow: none; border: 1.5px dashed #ccd3de; }
+}
+
+.badge{
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 2px solid #fff;
+  box-sizing: content-box;
+  padding: 0;
+  mat-icon{ font-size: 14px !important; width: 14px !important; height: 14px !important; color: #fff !important; opacity: 1 !important; }
+
+  &.x{ appearance: none; background: #b3b9c4; cursor: pointer; }
+  &.check{ background: #c3c8d1; &.on{ background: var(--blue); } }
+}
+
+/* Kéo thả (CDK) */
+.cdk-drag-preview{
+  box-sizing: border-box;
+  .tile{ box-shadow: 0 10px 24px rgba(31, 57, 110, .22); transform: scale(1.06); }
+  .badge{ display: none; }
+}
+.cdk-drag-placeholder{ opacity: .35; }
+.cdk-drag-animating, .top.cdk-drop-list-dragging .item:not(.cdk-drag-placeholder){
+  transition: transform 200ms cubic-bezier(0, 0, .2, 1);
+}
+
+.footer{
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  background: #fff;
+  padding: 12px var(--pad) calc(env(safe-area-inset-bottom, 0px) + 16px);
+}
+
+.toast{
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 96px);
+  transform: translateX(-50%);
+  z-index: 60;
+  width: max-content;
+  max-width: calc(100% - 40px);
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: rgba(55, 60, 70, .94);
+  color: #fff;
+  font-size: 14px;
+  text-align: center;
+}

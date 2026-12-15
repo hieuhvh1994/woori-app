@@ -1,0 +1,22 @@
+<div class="fp">
+  <header class="fp-header">
+    <button type="button" class="back" (click)="back()" aria-label="Quay lại"><mat-icon>chevron_left</mat-icon></button>
+  </header>
+
+  <div class="fp-body center">
+    <span class="mail-art" aria-hidden="true"><mat-icon>mark_email_read</mat-icon></span>
+    <h1 class="fp-h1 tight">Xác thực qua Email</h1>
+    <p class="sub">
+      Email xác thực đã gửi tới <span class="hl">{{ email }}</span>.
+      Vui lòng nhấn 'Xác thực' trong Email để tiếp tục.
+    </p>
+
+    @if (!countdown.expired()) {
+      <div class="timer">Thời gian còn lại <b>{{ countdown.text() }}</b></div>
+    } @else {
+      <button type="button" class="resend-pill" (click)="countdown.start()">
+        <mat-icon aria-hidden="true">refresh</mat-icon> Gửi lại email
+      </button>
+    }
+  </div>
+</div>

@@ -1,0 +1,33 @@
+@use '../form-page';
+
+.opt{
+  appearance: none;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 20px;
+  border: 0;
+  border-radius: 14px;
+  background: #f5f6f8;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  & + &{ margin-top: 16px; }
+
+  .ico{
+    flex: 0 0 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    mat-icon{ font-size: 34px; width: 34px; height: 34px; }
+    &.sms mat-icon{ color: #4a5a72; }
+    &.mail mat-icon{ color: #2f6ff0; }
+  }
+
+  .txt{ flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .name{ font-size: 16px; font-weight: 600; }
+  .val{ font-size: 14px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
+  .chev{ color: #3a4252; }
+}

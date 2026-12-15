@@ -1,0 +1,65 @@
+<div class="fp">
+  <header class="fp-header">
+    <button type="button" class="back" (click)="back()" aria-label="Quay lại"><mat-icon>chevron_left</mat-icon></button>
+    <span class="title">Tùy chỉnh dịch vụ ưa thích</span>
+  </header>
+
+  <main class="body">
+    <div class="info">
+      <mat-icon aria-hidden="true">info</mat-icon>
+      <span>Vui lòng chọn {{ pickCount }} dịch vụ hiển thị trên màn hình chính, sau đó nhấn giữ và kéo biểu tượng để sắp xếp vị trí.</span>
+    </div>
+
+    <!-- 8 ô đang hiển thị: kéo để đổi chỗ -->
+    <div class="grid top" cdkDropList cdkDropListOrientation="mixed"
+         [cdkDropListData]="top()" [cdkDropListSortPredicate]="sortPredicate" (cdkDropListDropped)="drop($event)">
+      @for (s of top(); track s.id) {
+        <div class="item" cdkDrag [cdkDragDisabled]="isFixed(s.id)" [cdkDragStartDelay]="{ touch: 300, mouse: 200 }"
+             [class.fixed]="isFixed(s.id)">
+          <span class="tile">
+            @if (s.image) { <img [src]="s.image" alt="" draggable="false" /> } @else { <mat-icon [style.color]="s.color">{{ s.icon }}</mat-icon> }
+            @if (!isFixed(s.id)) {
+              <button type="button" class="badge x" (click)="remove(s.id)" [attr.aria-label]="'Bỏ ' + s.label">
+                <mat-icon>close</mat-icon>
+              </button>
+            }
+          </span>
+          <span class="lbl">{{ s.label }}</span>
+        </div>
+      }
+      @for (e of emptySlots(); track e) {
+        <div class="item empty" aria-hidden="true"><span class="tile"></span><span class="lbl">&nbsp;</span></div>
+      }
+    </div>
+
+    <!-- Danh mục: bấm để thêm / bỏ -->
+    @for (c of categories; track c.title) {
+      <section class="cat">
+        <h2>{{ c.title }}</h2>
+        <div class="grid">
+          @for (id of c.ids; track id) {
+            @let s = catalog[id];
+            <button type="button" class="item" [class.fixed]="isFixed(id)" [disabled]="isFixed(id)"
+                    [attr.aria-pressed]="isFixed(id) ? null : isPicked(id)" (click)="toggle(id)">
+              <span class="tile">
+                @if (s.image) { <img [src]="s.image" alt="" /> } @else { <mat-icon [style.color]="s.color">{{ s.icon }}</mat-icon> }
+                @if (!isFixed(id)) {
+                  <span class="badge check" [class.on]="isPicked(id)" aria-hidden="true"><mat-icon>check</mat-icon></span>
+                }
+              </span>
+              <span class="lbl">{{ s.label }}</span>
+            </button>
+          }
+        </div>
+      </section>
+    }
+  </main>
+
+  <footer class="footer">
+    <button type="button" class="primary-btn" [disabled]="!canSave()" (click)="save()">Lưu</button>
+  </footer>
+</div>
+
+@if (toast()) {
+  <div class="toast" role="status">{{ toast() }}</div>
+}

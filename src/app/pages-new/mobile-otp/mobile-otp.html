@@ -1,0 +1,33 @@
+<div class="fp">
+  <header class="fp-header">
+    <button type="button" class="back" (click)="back()" aria-label="Quay lại"><mat-icon>chevron_left</mat-icon></button>
+    <span class="title">Tạo Mobile OTP</span>
+  </header>
+
+  <main class="fp-body">
+    <h1 class="fp-h1">Nhập mã OTP vào ô nhập OTP trên internet banking</h1>
+
+    <section class="otp-box">
+      <span class="lbl">Mã OTP</span>
+      <span class="code-row">
+        <span class="code" aria-live="polite">
+          @for (d of code(); track $index) { <span>{{ d }}</span> }
+        </span>
+        <button type="button" class="copy" (click)="copy()" [attr.aria-label]="copied() ? 'Đã sao chép' : 'Sao chép mã OTP'">
+          <mat-icon>{{ copied() ? 'check' : 'content_copy' }}</mat-icon>
+        </button>
+      </span>
+    </section>
+
+    <p class="timer center">Thời gian còn lại <b>{{ countdown.text() }}</b></p>
+
+    <div class="info">
+      <mat-icon aria-hidden="true">info</mat-icon>
+      <span>Để tránh bị chiếm đoạt tài khoản, không chia sẻ OTP hoặc nhập OTP qua bất kỳ liên kết nào nhận được bằng SMS hay email.</span>
+    </div>
+  </main>
+
+  <footer class="fp-footer">
+    <button type="button" class="primary-btn" [disabled]="!countdown.expired()" (click)="regenerate()">Tạo lại OTP</button>
+  </footer>
+</div>

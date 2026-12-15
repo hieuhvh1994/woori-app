@@ -1,7 +1,7 @@
 <div class="login-new">
   <!-- Ảnh tòa tháp: cắt bằng object-fit/object-position, mờ dần sang trái và xuống dưới -->
   <div class="tower" aria-hidden="true">
-    <img src="images/woori-tower.png" alt="" />
+    <img src="images/woori-tower.webp" alt="" />
   </div>
 
   <header class="topbar">
@@ -23,24 +23,24 @@
     <p class="name">{{ name }}</p>
     <div class="ctas">
       <button type="button" class="btn primary" (click)="goRegister()">Đăng ký ngay</button>
-      <button type="button" class="btn outline" (click)="openSheet()">Đăng nhập</button>
+      <button type="button" class="btn outline" (click)="startLogin()">Đăng nhập</button>
     </div>
   </section>
 
   <section class="fav">
     <div class="fav-head">
       <h2>Dịch vụ ưa thích</h2>
-      <button type="button" class="customize" (click)="openSheet()">
+      <button type="button" class="customize" (click)="startLogin('/favorites')">
         Tùy chỉnh <mat-icon>tune</mat-icon>
       </button>
     </div>
 
     <div class="svc-scroll" #scroller (scroll)="onServicesScroll(scroller)">
-      @for (s of services; track s.label) {
-        <button type="button" class="svc" (click)="openSheet()">
+      @for (s of services(); track s.id) {
+        <button type="button" class="svc" (click)="startLogin()">
           <span class="tile">
-            @if (s.img) {
-              <img [src]="s.img" alt="" />
+            @if (s.image) {
+              <img [src]="s.image" alt="" />
             } @else {
               <mat-icon [style.color]="s.color">{{ s.icon }}</mat-icon>
             }
@@ -58,7 +58,7 @@
   </section>
 
   <section class="cards">
-    <button type="button" class="card blue" (click)="openSheet()">
+    <button type="button" class="card blue" (click)="goMobileOtp()">
       <span class="txt">
         <span class="title">Xác thực cho Internet Banking</span>
         <span class="desc">Xác thực cho các giao dịch Internet Banking</span>
@@ -75,42 +75,14 @@
   </section>
 </div>
 
-<!-- Bottom sheet đăng nhập -->
-@if (sheetOpen()) {
-  <div class="sheet-backdrop" (click)="closeSheet()"></div>
-  <div class="sheet" role="dialog" aria-modal="true" aria-label="Đăng nhập">
-    <div class="grabber" aria-hidden="true"></div>
-    <div class="sheet-head">
-      <span class="sheet-title">Đăng nhập</span>
-      <button type="button" class="close" (click)="closeSheet()" aria-label="Đóng">
-        <mat-icon>close</mat-icon>
-      </button>
-    </div>
-    <p class="sheet-name">{{ name }}</p>
-
-    <div class="pw-row">
-      <input class="pw" type="password" [(ngModel)]="pw" placeholder="Nhập mật khẩu"
-             aria-label="Mật khẩu" autocomplete="current-password" (keyup.enter)="loginPassword()" />
-      <button type="button" class="faceid" (click)="loginFaceId()"
-              [disabled]="busy() || !faceIdAvailable()"
-              [attr.aria-label]="faceIdAvailable() ? faceIdLabel() : 'Face ID không được hỗ trợ'">
-        <mat-icon>face</mat-icon>
-        <span>{{ faceIdLabel() }}</span>
-      </button>
-    </div>
-
-    @if (error()) {
-      <div class="err" role="alert">{{ error() }}</div>
-    }
-
-    <button type="button" class="btn primary block" (click)="loginPassword()" [disabled]="busy()">
-      Đăng nhập
-    </button>
-
-    <div class="links">
-      <button type="button" (click)="goFindId()">Tìm ID</button>
-      <span aria-hidden="true">|</span>
-      <button type="button" (click)="goForgotPassword()">Tìm mật khẩu</button>
-    </div>
+<!-- Face ID thất bại -> gợi ý dùng mật khẩu -->
+@if (faceFailOpen()) {
+  <div class="dlg-backdrop"></div>
+  <div class="dlg" role="alertdialog" aria-modal="true"
+       aria-labelledby="faceFailTitle" aria-describedby="faceFailDesc">
+    <h3 id="faceFailTitle">Không nhận diện được khuôn mặt</h3>
+    <p id="faceFailDesc">Vui lòng sử dụng mật khẩu để xác thực.</p>
+    <button type="button" class="dlg-btn primary" (click)="goPassword()">Nhập mật khẩu</button>
+    <button type="button" class="dlg-btn secondary" (click)="faceFailOpen.set(false)">Đóng</button>
   </div>
 }
