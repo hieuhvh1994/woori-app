@@ -489,6 +489,26 @@ export class MockDataService {
       receiverName: 'DAO DUY HIEU', receiverAccount: '0181003556697', receiverBank: 'Vietcombank (VCB)',
       showSender: true, showReceiver: true
     },
+    {
+      id: 't44',
+      accountId: '100150765538',
+      dateISO: '2026-12-19', timeStr: '10:48:14',
+      title: 'Int Pay', amount: 26,
+      refNo: '20261219000039', channel: 'Auto Transfer', transferNote: 'Int Pay',
+      senderName: '', senderAccount: '', senderBank: 'WOORI BANK',
+      receiverName: 'DAO DUY HIEU', receiverAccount: '100150765538', receiverBank: 'WOORI BANK',
+      showSender: false, showReceiver: true
+    },
+    {
+      id: 't45',
+      accountId: '100150765538',
+      dateISO: '2026-12-25', timeStr: '14:26:52',
+      title: 'LG CNS Vietnam Salary', amount: 60277232,
+      refNo: '20261225000040', channel: 'Auto Transfer', transferNote: 'LG CNS Vietnam Salary',
+      senderName: '', senderAccount: '', senderBank: 'WOORI BANK',
+      receiverName: 'DAO DUY HIEU', receiverAccount: '100150765538', receiverBank: 'WOORI BANK',
+      showSender: false, showReceiver: true
+    },
   ];
   private computedBalance(accountId: string): number {
     const acc = this.accounts.find(a => a.id === accountId);
